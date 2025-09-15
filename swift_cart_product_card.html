@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift Cart - Product Grid</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+section.home{
+	position: relative;
+	width: 100%;
+	min-height: 100vh;
+	background-color: var(--primary-light-clr);
+}
+.website-container{
+	width: 100%;
+	max-width: 1400px;
+	min-height: 100vh;
+	margin: 0px auto;
+}
+/*   === Home Section Styling Starts ===   */
+section.home{
+	position: relative;
+	width: 100%;
+	min-height: 100vh;
+	background-color: var(--primary-light-clr);
+}
+.home .main-navbar{
+	position: absolute;
+	width: 100%;
+	max-width: 1400px;
+	height: 12vh;
+	max-height: 80px;
+	background-color:beige;
+	padding: 0px 8%;
+	margin: 0px auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	z-index: 100;
+}
+.home.active .main-navbar{
+	position: fixed;
+	top: 0;
+	margin: 0px auto;
+	box-shadow: 0px 2px 10px rgba(0,0,0,0.25);
+	animation: showMenu 0.6s ease-in;
+}
+@keyframes showMenu{
+	from{
+		transform: translateY(-100px);
+	}
+	to{
+		transform: translateY(0px);
+	}
+}
+.main-navbar .logo{
+	text-decoration: none;
+}
+.main-navbar .logo img{
+	width: 180px;
+	height: auto;
+}
+.main-navbar .nav-list{
+	list-style: none;
+}
+.main-navbar .nav-list li{
+	display: inline-block;
+	margin: 0px 10px;
+}
+.main-navbar .nav-list li a{
+	position: relative;
+	color: darkslategray;
+	font-weight: 500;
+	font-size: 14px;
+	text-transform: uppercase;
+	text-decoration: none;
+	letter-spacing: 1px;
+}
+.main-navbar .nav-list li a::after{
+	position: absolute;
+	content: '';
+	width: 100%;
+	height: 2px;
+	background-color:darkslategray;
+	left: 0;
+	top: calc(100% + 2px);
+	transition: all 0.3s;
+	transform: scaleX(0);
+}
+.main-navbar .nav-list li a:hover::after{
+	transform: scaleX(1);
+}
+.main-navbar .get-started-btn{
+	background-color: beige;
+	color: darkslategray;
+	border: 1px solid darkslategray;
+}
+.main-navbar .get-started-btn:hover{
+	background-color: darkslategray;
+	color: beige;
+	border: 1px solid darkslategray;
+}
+.main-navbar .menu-btn{
+	min-width: 30px;
+	width: 30px;
+	height: 30px;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+	cursor: pointer;
+	display: none;
+}
+.main-navbar .menu-btn span{
+	position: relative;
+	display: block;
+	width: 100%;
+	height: 2px;
+	background-color: var(--light-heading-clr);
+	border-radius: 5px;
+	transition: all 0.4s;
+}
+.main-navbar .menu-btn span::before,
+.main-navbar .menu-btn span::after{
+	position: absolute;
+	content: '';
+	top: 0;
+	left: 0;
+	width: 80%;
+	height: 100%;
+	background-color: var(--light-heading-clr);
+	transition: all 0.4s;
+}
+.main-navbar .menu-btn span::before{
+	transform: translateY(-9px);
+}
+.main-navbar .menu-btn span::after{
+	transform: translateY(9px);
+}
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .product-card:hover::before {
+            left: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 140px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #666;
+            flex-shrink: 0;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 2;
+            font-size: 14px;
+            color: white;
+        }
+
+        .wishlist-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .wishlist-btn.active {
+            background: rgba(255, 107, 107, 0.3);
+            color: #ff6b6b;
+        }
+
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-info h3 {
+            color: white;
+            font-size: 1.1em;
+            margin-bottom: 6px;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .product-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.8em;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            flex: 1;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.8em;
+        }
+
+        .stars {
+            display: flex;
+            margin-right: 6px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 12px;
+            margin-right: 1px;
+        }
+
+        .rating-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.75em;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .current-price {
+            color: #4ecdc4;
+            font-size: 1.3em;
+            font-weight: 700;
+        }
+
+        .original-price {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8em;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .quantity-label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.8em;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .quantity-btn {
+            background: none;
+            border: none;
+            color: white;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            transition: background 0.2s;
+            font-size: 14px;
+        }
+
+        .quantity-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .quantity-input {
+            background: none;
+            border: none;
+            color: white;
+            text-align: center;
+            width: 30px;
+            height: 24px;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            box-shadow: 0 2px 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            
+            .product-card {
+                height: 380px;
+                padding: 14px;
+            }
+            
+            .product-image {
+                height: 120px;
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            
+            .product-card {
+                height: 350px;
+                padding: 12px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            font-size: 0.9em;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="notification" class="notification">
+        Product added to cart! 🛒
+    </div>
+
+    <div class="container" id="productGrid">
+        <!-- Products will be generated by JavaScript -->
+    </div>
+	<div class="website-container">
+	
+<!--   *** Home Section Starts ***   -->
+<section class="home" id="home">
+	<!--   === Main Navbar Starts ===   -->
+	<nav class="main-navbar">
+		<a href="#" class="logo">
+			<img src="images/home/chat 2.png">
+		</a>
+		<ul class="nav-list">
+			<li><a href="#home">Home</a></li>
+			<li><a href="#about">About</a></li>
+			<li><a href="#categories">Shop</a></li>
+			<li><a href="#testimonials">Reviews</a></li>
+			<li><a href="#contact">Contact</a></li>
+		</ul>
+		<a href="#" class="get-started-btn-container">
+			<button class="get-started-btn btn" onclick="showLogin()">Sign in</button>
+		</a>
+		<div class="menu-btn">
+			<span></span>
+		</div>
+	</nav>
+    <script>
+        const products = [
+            { name: "Premium Smartphone", icon: "📱", price: 899, originalPrice: 1199, rating: 4.8, reviews: 234, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Wireless Headphones", icon: "🎧", price: 299, originalPrice: 399, rating: 4.2, reviews: 156, badge: "Hot", badgeColor: "#9b59b6" },
+            { name: "Smart Watch Pro", icon: "⌚", price: 449, originalPrice: 599, rating: 4.9, reviews: 89, badge: "Sale", badgeColor: "#f39c12" },
+            { name: "Laptop Gaming", icon: "💻", price: 1299, originalPrice: 1599, rating: 4.7, reviews: 312, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Bluetooth Speaker", icon: "🔊", price: 149, originalPrice: 199, rating: 4.5, reviews: 445, badge: "Best", badgeColor: "#27ae60" },
+            { name: "Tablet Pro", icon: "📲", price: 699, originalPrice: 899, rating: 4.6, reviews: 178, badge: "Hot", badgeColor: "#9b59b6" },
+            { name: "Fitness Tracker", icon: "⌚", price: 199, originalPrice: 249, rating: 4.3, reviews: 267, badge: "Sale", badgeColor: "#f39c12" },
+            { name: "Wireless Mouse", icon: "🖱️", price: 79, originalPrice: 99, rating: 4.4, reviews: 523, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Gaming Keyboard", icon: "⌨️", price: 159, originalPrice: 199, rating: 4.8, reviews: 189, badge: "Hot", badgeColor: "#9b59b6" },
+            { name: "Action Camera", icon: "📹", price: 399, originalPrice: 499, rating: 4.5, reviews: 234, badge: "Sale", badgeColor: "#f39c12" },
+            { name: "VR Headset", icon: "🥽", price: 599, originalPrice: 799, rating: 4.6, reviews: 145, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Drone Pro", icon: "🚁", price: 899, originalPrice: 1199, rating: 4.7, reviews: 98, badge: "Hot", badgeColor: "#9b59b6" },
+            { name: "Power Bank", icon: "🔋", price: 49, originalPrice: 69, rating: 4.2, reviews: 678, badge: "Best", badgeColor: "#27ae60" },
+            { name: "Webcam HD", icon: "📷", price: 129, originalPrice: 169, rating: 4.4, reviews: 356, badge: "Sale", badgeColor: "#f39c12" },
+            { name: "USB Hub", icon: "🔌", price: 39, originalPrice: 59, rating: 4.3, reviews: 234, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Monitor 4K", icon: "🖥️", price: 499, originalPrice: 699, rating: 4.8, reviews: 123, badge: "Hot", badgeColor: "#9b59b6" },
+            { name: "Microphone Pro", icon: "🎤", price: 249, originalPrice: 319, rating: 4.6, reviews: 167, badge: "Sale", badgeColor: "#f39c12" },
+            { name: "Smart Home Hub", icon: "🏠", price: 179, originalPrice: 229, rating: 4.5, reviews: 289, badge: "New", badgeColor: "#ff6b6b" },
+            { name: "Wireless Charger", icon: "⚡", price: 69, originalPrice: 89, rating: 4.2, reviews: 445, badge: "Best", badgeColor: "#27ae60" },
+            { name: "Car Mount", icon: "🚗", price: 29, originalPrice: 39, rating: 4.3, reviews: 567, badge: "Hot", badgeColor: "#9b59b6" }
+        ];
+
+        function generateStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) {
+                    stars += '<span class="star">★</span>';
+                } else if (i - rating < 1) {
+                    stars += '<span class="star" style="color: rgba(255, 215, 0, 0.5);">★</span>';
+                } else {
+                    stars += '<span class="star" style="color: rgba(255, 215, 0, 0.2);">★</span>';
+                }
+            }
+            return stars;
+        }
+
+        function calculateDiscount(original, current) {
+            return Math.round(((original - current) / original) * 100);
+        }
+
+        function createProductCard(product) {
+            const discount = calculateDiscount(product.originalPrice, product.price);
+            return `
+                <div class="product-card">
+                    <div class="product-badge" style="background: linear-gradient(135deg, ${product.badgeColor}, ${product.badgeColor}aa);">${product.badge}</div>
+                    <button class="wishlist-btn" onclick="toggleWishlist(this)">
+                        <span>♡</span>
+                    </button>
+                    
+                    <div class="product-image">${product.icon}</div>
+                    
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <p class="product-description">
+                            High-quality ${product.name.toLowerCase()} with premium features and excellent performance for everyday use.
+                        </p>
+                        
+                        <div class="product-rating">
+                            <div class="stars">
+                                ${generateStars(product.rating)}
+                            </div>
+                            <span class="rating-text">(${product.rating}) • ${product.reviews} reviews</span>
+                        </div>
+                        
+                        <div class="price-section">
+                            <div class="price">
+                                <span class="current-price">$${product.price}</span>
+                                <span class="original-price">$${product.originalPrice}</span>
+                            </div>
+                            <div class="discount">${discount}% OFF</div>
+                        </div>
+                        
+                        <div class="quantity-selector">
+                            <span class="quantity-label">Qty:</span>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="changeQuantity(this, -1)">−</button>
+                                <input type="number" class="quantity-input" value="1" min="1" readonly>
+                                <button class="quantity-btn" onclick="changeQuantity(this, 1)">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="addToCart(this)">Add to Cart</button>
+                            <button class="btn btn-secondary" onclick="buyNow(this)">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = products.map(createProductCard).join('');
+        }
+
+        function toggleWishlist(btn) {
+            btn.classList.toggle('active');
+            const heart = btn.querySelector('span');
+            if (btn.classList.contains('active')) {
+                heart.textContent = '♥';
+                heart.style.color = '#ff6b6b';
+            } else {
+                heart.textContent = '♡';
+                heart.style.color = 'white';
+            }
+        }
+
+        function changeQuantity(btn, change) {
+            const input = btn.parentElement.querySelector('.quantity-input');
+            let newValue = parseInt(input.value) + change;
+            if (newValue < 1) newValue = 1;
+            if (newValue > 99) newValue = 99;
+            input.value = newValue;
+        }
+
+        function addToCart(btn) {
+            const card = btn.closest('.product-card');
+            const quantity = card.querySelector('.quantity-input').value;
+            const productName = card.querySelector('h3').textContent;
+            
+            const originalText = btn.textContent;
+            btn.textContent = 'Adding...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+                showNotification(`${quantity}x ${productName} added to cart!`);
+            }, 800);
+        }
+
+        function buyNow(btn) {
+            const card = btn.closest('.product-card');
+            const productName = card.querySelector('h3').textContent;
+            const quantity = card.querySelector('.quantity-input').value;
+            
+            showNotification(`Redirecting to checkout for ${quantity}x ${productName}...`);
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            
+            // Staggered animation for cards
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.product-card');
+                cards.forEach((card, index) => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, index * 50);
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
